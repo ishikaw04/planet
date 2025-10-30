@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+<!-- footer(共通) / footer.html -->
+<footer th:fragment="footer">
+  <div>
+    <p>&copy; ikasumi ink.</p>
+  </div>
+
+  <!-- ▲ページ上部へ戻るボタン -->
+  <button id="back-to-top" class="hidden">▲</button>
+
+  <script>
+    // ページ上部へ戻るボタンの制御
+    const backToTopBtn = document.getElementById("back-to-top");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        backToTopBtn.classList.remove("hidden");
+      } else {
+        backToTopBtn.classList.add("hidden");
+      }
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</footer>
+</body>
+</html>

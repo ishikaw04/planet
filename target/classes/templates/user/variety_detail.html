@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<th:block th:replace="fragments/head :: head('品種詳細画面')"></th:block>
+<body>
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<main class="container">
+    <h2>品種詳細</h2>
+
+    <div class="info-block">
+        <h3>基本情報</h3>
+        <p>品種名: <span th:text="${detail?.varietyName}">-</span></p>
+        <p>品種名(カナ): <span th:text="${detail?.varietyNameKana}">-</span></p>
+        <p>商品名: <span th:text="${detail?.productName}">-</span></p>
+        <p>商品名(カナ): <span th:text="${detail?.productNameKana}">-</span></p>
+        <p>植物の種類(学名): <span th:text="${detail.plantType}">-</span></p>
+        <p>植物の種類(通称): <span th:text="${detail.commonName}">-</span></p>
+    </div>
+
+    <div class="info-block">
+        <h3>出願・登録情報</h3>
+        <p>出願者: <span th:text="${detail.applicant}">-</span></p>
+        <p>出願番号: <span th:text="${detail.applicationNo}">-</span></p>
+        <p>出願公表日: <span th:text="${detail.publicationDate}">-</span></p>
+        <p>登録番号: <span th:text="${detail.registrationNo}">-</span></p>
+        <p>登録年月日: <span th:text="${detail.registrationPublicationDate}">-</span></p>
+
+        <!-- お気に入りボタン -->
+        <form th:if="${user != null}" th:action="@{/user/favorites/toggle}" method="post" id="favoriteForm">
+            <input type="hidden" name="applicationNo" th:value="${detail.applicationNo}" />
+            <button type="submit" id="favoriteBtn"
+                    th:text="${isFavorite} ? 'お気に入り解除' : 'お気に入り登録'">
+                お気に入り登録
+            </button>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function() {
+	    const favoriteForm = document.getElementById("favoriteForm");
+	    const favoriteBtn = document.getElementById("favoriteBtn");
+
+	    if(favoriteForm && favoriteBtn) {
+	        favoriteForm.addEventListener("submit", function(event) {
+	            event.preventDefault(); // 標準のフォーム送信を停止
+
+	            fetch(favoriteForm.action, {
+	                method: "POST",
+	                body: new FormData(favoriteForm)
+	            })
+	            .then(response => response.json())
+	            .then(data => {
+	                if(data.success) {
+	                    favoriteBtn.textContent = data.isFavorite ? 'お気に入り解除' : 'お気に入り登録';
+	                    alert(data.isFavorite ? 'お気に入りに登録しました。' : 'お気に入りを解除しました。');
+	                } else {
+	                    alert('処理に失敗しました。');
+	                }
+	            })
+	            .catch(() => alert('通信エラーが発生しました。'));
+	        });
+	    }
+	});
+</script>
+</body>
+</html>

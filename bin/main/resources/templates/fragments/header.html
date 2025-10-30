@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<header th:fragment="header(user)">
+    <nav class="navber">
+        <h1 class="logo"><a th:href="@{/}">planet</a></h1>
+        <!-- ハンバーガートグル -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <!-- メニュー一覧 -->
+        <ul class="menu">
+            <li><a th:href="@{/user/top}">TOP</a></li>
+            <li><a th:href="@{/updates}">更新履歴</a></li>
+            <li><a th:href="https://www.maff.go.jp/j/shokusan/hinshu/" target="_blank" rel="noopener noreferrer">登録品種について</a></li>
+            <!-- 未ログイン時のみ表示 -->
+            <li th:if="${user == null}"><a th:href="@{/user/login}">ログイン/新規登録</a></li>
+            <!-- ログイン時のみ表示 -->
+            <th:block th:if="${user != null}">
+                <li><a th:href="@{/user/favorites}">お気に入り</a></li>
+                <li><a th:href="@{/user/inquiries/form}">お問い合わせ</a></li>
+                <li><a th:href="@{/user/logout}">ログアウト</a></li>
+            </th:block>
+        </ul>
+    </nav>
+</header>
+</html>

@@ -1,0 +1,166 @@
+@charset "utf-8";
+
+/* ==========================
+   共通ヘッダー：統合CSS
+========================== */
+
+/* 全体初期設定 */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* 横スクロール防止 */
+}
+
+header {
+  width: 100%;
+  height: 80px; /* 固定高さ */
+  background-color: #004d40;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center; /* ロゴ・ハンバーガー縦中央 */
+}
+
+/* ナビバー */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  width: 100%;
+  position: relative;
+}
+
+/* ロゴ */
+.logo a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.2em;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* メニュー一覧 */
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1em;
+  transition: 0.3s;
+}
+
+.menu li a:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* ハンバーガー初期状態 */
+.menu-toggle {
+  display: none; /* チェックボックス非表示 */
+}
+
+label.menu-button {
+  display: none; /* スマホのみ表示 */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 25px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+label.menu-button span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ==========================
+   スマホ対応（768px以下）
+========================== */
+@media screen and (max-width: 768px) {
+
+  label.menu-button {
+    display: flex;
+  }
+
+  .menu {
+    position: fixed;
+    top: 80px; /* ヘッダー下に固定 */
+    right: -100%; /* 初期は画面外 */
+    width: 70%;
+    max-width: 300px;
+    height: calc(100% - 80px); /* ヘッダー分を除く */
+    background-color: #004d40;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 20px;
+    padding-left: 20px;
+    transition: right 0.3s ease;
+    z-index: 999;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .menu li {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .menu li a {
+    display: block;
+    width: 100%;
+    font-size: 1.1em;
+  }
+
+  /* チェックONでメニュー展開 */
+  .menu-toggle:checked + label.menu-button + .menu {
+    right: 0;
+  }
+
+  /* ハンバーガー変形（×にして少し左にずらす） */
+  .menu-toggle:checked + label.menu-button span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 5px); /* 左に1px移動調整 */
+  }
+
+  .menu-toggle:checked + label.menu-button span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked + label.menu-button span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -5px); /* 左に1px移動調整 */
+  }
+}
+
+/* ==========================
+   PC表示
+========================== */
+@media (min-width: 769px) {
+  .menu {
+    display: flex !important;
+    position: static;
+    height: auto;
+    flex-direction: row;
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  label.menu-button {
+    display: none !important;
+  }
+}

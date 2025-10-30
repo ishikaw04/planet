@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<!-- 共通ヘッド：タイトルを渡す -->
+<th:block th:replace="fragments/head :: head('検索結果画面')"></th:block>
+
+<body>
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<main class="container">
+    <h2>検索結果</h2>
+
+    <!-- 検索条件表示 -->
+    <p>検索ワード：
+        <span th:text="${keyword != null ? keyword : '-'}">キーワード</span> /
+        <span th:text="${plantType != null ? plantType : '-'}">植物の種類</span> /
+        <span th:text="${applicant != null ? applicant : '-'}">出願者</span>
+    </p>
+
+    <!-- 結果テーブル -->
+    <table>
+        <thead>
+            <tr>
+                <th>品種名</th>
+                <th>商品名</th>
+                <th>出願者</th>
+                <th>出願公表日</th>
+                <th></th>
+            </tr>
+        </thead>
+		<tbody>
+		    <tr th:each="v : ${results}">
+		        <!-- 品種名：登録品種名のみ表示 -->
+				<td th:text="${v.varietyName != null ? v.varietyName : '-'}"></td>
+
+		        <!-- 商品名：流通品種名のみ表示 -->
+		        <td th:text="${v.productName != null ? v.productName : '-'}"></td>
+
+		        <!-- 出願者 -->
+		        <td th:text="${v.applicant != null ? v.applicant : '-'}"></td>
+
+		        <!-- 出願公表日 -->
+		        <td th:text="${v.publicationDate != null ? v.publicationDate : '-'}"></td>
+
+		        <!-- 詳細リンク -->
+		        <td>
+		            <a th:href="@{/variety/{id}(id=${v.applicationNo})}">詳細</a>
+		        </td>
+		    </tr>
+		</tbody>
+
+    </table>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+</body>
+</html>

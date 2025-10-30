@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<!-- 共通ヘッド：タイトルを渡す -->
+<th:block th:replace="fragments/head :: head('登録完了画面')"></th:block>
+
+<body>
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<main class="container">
+    <h2>下記の内容で登録完了しました。</h2>
+
+    <p><strong>ユーザー名：</strong> <span th:text="${registeredUserName}">テストユーザー</span></p>
+    <p><strong>パスワード：</strong> 
+        <span th:text="${#strings.repeat('●', registeredPassword.length())}">●●●●</span>
+    </p>
+
+    <p>[TOP]ボタンより、planetのコンテンツをご利用ください。</p>
+
+    <a th:href="@{/top}" class="btn">TOP</a>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

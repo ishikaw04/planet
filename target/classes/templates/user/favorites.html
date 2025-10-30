@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<th:block th:replace="fragments/head :: head('お気に入り一覧')"></th:block>
+<body>
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<main class="favorites-container">
+    <h1>お気に入り一覧</h1>
+
+    <table class="favorites-table">
+        <thead>
+            <tr>
+                <th>品種名</th>
+                <th>商品名</th>
+                <th>出願者</th>
+                <th>出願公表日</th>
+                <th>詳細</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="variety : ${favorites}">
+                <td th:text="${variety.varietyName != null ? variety.varietyName : '-'}"></td>
+                <td th:text="${variety.productName != null ? variety.productName : '-'}"></td>
+                <td th:text="${variety.applicant != null ? variety.applicant : '-'}"></td>
+                <td th:text="${variety.publicationDate != null ? variety.publicationDate : '-'}"></td>
+                <td>
+                    <a th:href="@{/variety/{id}(id=${variety.applicationNo})}" class="detail-link">詳細</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<button id="back-to-top">▲</button>
+<script>
+document.getElementById("back-to-top").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

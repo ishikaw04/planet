@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<!-- 共通ヘッダ -->
+<th:block th:replace="fragments/head :: head('TOP・検索画面')"></th:block>
+
+<body>
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<!-- 正しいCSSパス -->
+<link rel="stylesheet" th:href="@{/css/popup.css}">
+
+<main class="container">
+
+    <!-- 初回アクセス時のログイン/登録/スキップポップアップ -->
+    <div id="popup-overlay" class="popup-overlay" th:if="${showPopup}">
+        <div class="popup-content">
+            <h2>ようこそ Planet へ！</h2>
+            <p>ご利用を開始するには、ログインまたは新規登録を行ってください。</p>
+
+            <div class="popup-buttons">
+                <!-- ログインフォーム -->
+				<form class="login-form" id="loginForm">
+				    <div>
+				        <label>ユーザー名</label>
+				        <input type="text" name="username" required>
+				    </div>
+				    <div>
+				        <label>パスワード</label>
+				        <input type="password" name="password" required>
+				    </div>
+				    <button type="submit">ログイン</button>
+				    <div id="loginError" style="color:red; margin-top:8px;"></div>
+				</form>
+
+                <a th:href="@{/user/register}" class="btn">新規登録</a>
+                <button id="skip-btn" class="btn btn-secondary">ログインせずに利用する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 検索フォーム -->
+    <section class="search-section">
+        <h2>登録品種を検索</h2>
+
+        <form th:action="@{/search}" method="get" class="search-form">
+            <div class="form-group">
+                <label>品種名 / 商品名</label>
+                <input type="text" name="keyword" placeholder="例：いちごさん、佐賀i9号">
+            </div>
+
+            <div class="form-group">
+                <label>植物の種類（学名 / 通称名）</label>
+                <input type="text" name="plantType" placeholder="例：Fragaria L. 、イチゴ">
+            </div>
+
+            <div class="form-group">
+                <label>出願者 / 育成者権者</label>
+                <input type="text" name="applicant" placeholder="例：佐賀県、育成者名など">
+            </div>
+
+            <button type="submit" class="btn-search">検索</button>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- 外部JS -->
+<script th:src="@{/js/top-popup-login.js}"></script>
+
+</body>
+</html>

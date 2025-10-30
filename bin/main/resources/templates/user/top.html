@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<!-- head フラグメント呼び出し -->
+<head th:replace="fragments/head :: head('TOP・検索画面')"></head>
+
+<body>
+
+<!-- ヘッダー -->
+<header th:replace="fragments/header :: header(${user})"></header>
+
+<main class="container">
+
+    <!-- 初回アクセスポップアップ -->
+    <div id="popup-overlay" class="popup-overlay" th:if="${showPopup}">
+        <div class="popup-content">
+            <h2>ようこそ Planet へ！</h2>
+            <p>ご利用を開始するには、ログインまたは新規登録を行ってください。</p>
+            <div class="popup-buttons">
+                <a th:href="@{/user/login}" class="btn">ログイン</a>
+                <a th:href="@{/user/register}" class="btn">新規登録</a>
+                <button id="skip-btn" class="btn btn-secondary">ログインせずに利用する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 検索フォーム -->
+    <section class="search-section">
+        <h2>登録品種を検索</h2>
+        <form th:action="@{/user/search}" method="get" class="search-form">
+            <div class="form-group">
+                <label>品種名 / 商品名</label>
+                <input type="text" name="keyword" placeholder="例：いちごさん、佐賀i9号">
+            </div>
+            <div class="form-group">
+                <label>植物の種類（学名 / 通称名）</label>
+                <input type="text" name="plantType" placeholder="例：Fragaria L. 、イチゴ">
+            </div>
+            <div class="form-group">
+                <label>出願者 / 育成者権者</label>
+                <input type="text" name="applicant" placeholder="例：佐賀県、育成者名など">
+            </div>
+            <button type="submit" class="btn-search">検索</button>
+        </form>
+    </section>
+
+</main>
+
+<!-- フッター -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("popup-overlay");
+    const skipBtn = document.getElementById("skip-btn");
+    if (popup && skipBtn) {
+        skipBtn.addEventListener("click", () => popup.style.display = "none");
+    }
+});
+</script>
+
+</body>
+</html>
